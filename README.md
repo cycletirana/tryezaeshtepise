@@ -1,36 +1,108 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Tryeza e Shtëpisë — Restaurant Website
 
-## Getting Started
+A bilingual (Albanian / English) restaurant website for **Tryeza e Shtëpisë**, a traditional Albanian restaurant in Tirana.
 
-First, run the development server:
+Built with **Next.js 16 (App Router) + TypeScript + Tailwind CSS**.
+
+---
+
+## Running the site
 
 ```bash
+npm install
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Open [http://localhost:3000](http://localhost:3000).
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+```bash
+npm run build   # production build
+npm start       # serve the production build
+```
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+---
 
-## Learn More
+## Project structure
 
-To learn more about Next.js, take a look at the following resources:
+```
+app/
+  app/
+    layout.tsx        # Root layout — fonts, LanguageProvider
+    page.tsx          # Single page — assembles all sections
+    globals.css       # Tailwind base styles + font variables
+  components/
+    Header.tsx        # Sticky nav with language toggle (SQ | EN)
+    Hero.tsx          # Full-height hero with fallback gradient
+    About.tsx         # About paragraph + stats
+    MenuSection.tsx   # All menu categories
+    MenuItemCard.tsx  # Individual dish card
+    DishImage.tsx     # Image with warm gradient fallback
+    LocationHours.tsx # Map, address, hours table, open/closed badge
+    Reviews.tsx       # Customer testimonials
+    Footer.tsx        # Footer with address & hours summary
+  lib/
+    menu.ts           # All menu data (typed)
+    i18n.ts           # All UI strings in SQ and EN
+    LanguageContext.tsx  # React context — lang state + localStorage
+    hours.ts          # Opening hours + isOpenNow() helper
+  public/
+    images/
+      hero.jpg        # Place your hero photo here
+      dishes/
+        README.md     # AI prompts for every dish photo
+        *.jpg         # Drop dish photos here (see README)
+```
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+---
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+## Adding real dish photos
 
-## Deploy on Vercel
+1. Open `public/images/dishes/README.md` — it lists every dish with a ready-to-use AI image generation prompt and the exact target filename.
+2. Generate the image (Midjourney, DALL·E 3, Stable Diffusion, etc.) using the provided prompt.
+3. Save it as a `.jpg` with the exact filename listed (e.g. `tasqebap-vici.jpg`).
+4. Drop it into `public/images/dishes/`.
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+No code changes needed. The site picks up the photo automatically.
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+For the hero image: save as `public/images/hero.jpg` (1920×1080 px recommended).
+
+Until a photo exists, the site shows a warm amber gradient placeholder with the dish name — no broken images.
+
+---
+
+## Changing menu items or prices
+
+Edit `lib/menu.ts`. Each item has:
+
+```ts
+{
+  slug: "tasqebap-vici",           // used as image filename
+  name: { sq: "Tasqebap viçi", en: "Beef tas kebab (stew)" },
+  price: 300,                       // number, or "170–200" for a range
+}
+```
+
+---
+
+## Adding or editing translations
+
+Edit `lib/i18n.ts`. Add the key to both the `sq` and `en` objects, then use `t("your_key")` in any component wrapped in `LanguageProvider`.
+
+---
+
+## Deployment
+
+The site is fully static (`next build` outputs static HTML). Deploy to:
+
+- **Vercel** — push to GitHub and connect the repo (zero config)
+- **Netlify** — build command `npm run build`, publish directory `.next`
+- Any static host that supports Next.js
+
+---
+
+## Tech stack
+
+- [Next.js 16](https://nextjs.org) (App Router)
+- [TypeScript](https://typescriptlang.org)
+- [Tailwind CSS v4](https://tailwindcss.com)
+- [Google Fonts](https://fonts.google.com) — Playfair Display (serif) + Inter (sans)
