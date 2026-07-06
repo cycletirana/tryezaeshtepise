@@ -46,7 +46,11 @@ function PlateInscription({ text }: { text: string }) {
         letterSpacing="3.5"
         style={{ fontFamily: "var(--font-karla)" }}
       >
-        <textPath href="#plate-rim">{text}</textPath>
+        {/* textLength = circle circumference (2π × 93) so the inscription
+            always closes the ring exactly, in any language */}
+        <textPath href="#plate-rim" textLength="584" lengthAdjust="spacing">
+          {text}
+        </textPath>
       </text>
     </svg>
   );
@@ -68,8 +72,8 @@ export default function Hero() {
   }, []);
 
   const inscription = {
-    sq: "GJELLË SHTËPIE · ÇDO DITË E FRESKËT · GJELLË SHTËPIE · ÇDO DITË E FRESKËT · ",
-    en: "HOME COOKING · FRESH EVERY DAY · HOME COOKING · FRESH EVERY DAY · ",
+    sq: "GJELLË SHTËPIE · ÇDO DITË · GJELLË SHTËPIE · ÇDO DITË · ",
+    en: "HOME COOKING · EVERY DAY · HOME COOKING · EVERY DAY · ",
   }[lang];
 
   const statusLine = status

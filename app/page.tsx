@@ -2,6 +2,7 @@ import Header from "@/components/Header";
 import Hero from "@/components/Hero";
 import Ticker from "@/components/Ticker";
 import About from "@/components/About";
+import FeaturedDishes from "@/components/FeaturedDishes";
 import MenuSection from "@/components/MenuSection";
 import LocationHours from "@/components/LocationHours";
 import Reviews from "@/components/Reviews";
@@ -62,6 +63,7 @@ export default function Home() {
         <Hero />
         <Ticker />
         <About />
+        <FeaturedDishes />
         <MenuSection />
         <LocationHours />
         <Reviews />
