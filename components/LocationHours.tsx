@@ -30,7 +30,11 @@ export default function LocationHours() {
   const displayOrder = [1, 2, 3, 4, 5, 6, 0];
 
   return (
-    <section id="location" className="py-16 sm:py-24 px-4 bg-flour scroll-mt-16" ref={ref}>
+    <section
+      id="location"
+      className="py-16 sm:py-24 px-4 bg-flour scroll-mt-16 overflow-x-clip"
+      ref={ref}
+    >
       <div className="max-w-6xl mx-auto">
         <motion.div
           initial={{ opacity: 0, y: 30 }}

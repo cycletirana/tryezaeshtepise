@@ -64,7 +64,7 @@ export default function MenuSection() {
 
   return (
     <>
-      <section id="menu" className="linen py-16 sm:py-24 px-4 scroll-mt-16">
+      <section id="menu" className="linen py-16 sm:py-24 px-4 scroll-mt-16 overflow-x-clip">
         <div className="max-w-6xl mx-auto">
           {/* Heading */}
           <motion.div
