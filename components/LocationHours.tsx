@@ -53,7 +53,7 @@ export default function LocationHours() {
             className="rounded-2xl overflow-hidden shadow-md border border-stone-200 h-80 lg:h-96"
           >
             <iframe
-              src="https://maps.google.com/maps?q=Rruga%20Bardhok%20Biba%2C%20Tiran%C3%AB%201001%2C%20Albania&output=embed"
+              src="https://maps.google.com/maps?q=41.3319413,19.8186344&z=17&output=embed"
               width="100%"
               height="100%"
               style={{ border: 0 }}

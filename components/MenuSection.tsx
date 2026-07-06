@@ -32,10 +32,10 @@ function CategorySection({
         transition={{ duration: 0.5, ease: [0.16, 1, 0.3, 1] }}
         className="flex items-center gap-4 mb-6"
       >
-        <h3 className="font-serif text-2xl font-bold text-emerald-800 whitespace-nowrap">
+        <h3 className="font-serif text-2xl font-bold text-amber-400 whitespace-nowrap">
           {category.name[lang]}
         </h3>
-        <div className="flex-1 h-px bg-emerald-200" />
+        <div className="flex-1 h-px bg-amber-500/30" />
       </motion.div>
 
       {/* Cards grid */}
@@ -63,7 +63,7 @@ export default function MenuSection() {
 
   return (
     <>
-      <section id="menu" className="py-16 px-4 bg-stone-50">
+      <section id="menu" className="py-16 px-4 bg-stone-900">
         <div className="max-w-6xl mx-auto">
           {/* Heading */}
           <motion.div
@@ -73,7 +73,7 @@ export default function MenuSection() {
             transition={{ duration: 0.6, ease: [0.16, 1, 0.3, 1] }}
             className="text-center mb-12"
           >
-            <h2 className="font-serif text-4xl sm:text-5xl font-bold text-stone-800 mb-3">
+            <h2 className="font-serif text-4xl sm:text-5xl font-bold text-stone-50 mb-3">
               {t("menu_heading")}
             </h2>
             <div className="w-16 h-1 bg-amber-500 mx-auto rounded-full" />

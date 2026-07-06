@@ -22,11 +22,46 @@ npm start       # serve the production build
 
 ---
 
+## Admin panel
+
+Run the site locally and open [http://localhost:3000/admin](http://localhost:3000/admin):
+
+```bash
+npm run dev
+```
+
+The panel has two tabs:
+
+- **Products** — add, edit, delete and reorder menu items and categories,
+  change prices and descriptions (Albanian + English), and upload dish photos
+  (saved into `public/images/dishes/`).
+- **SEO & Site** — page title, Google description, keywords, site URL,
+  social-share image, business info (used for the Restaurant structured data),
+  and the hero photo.
+
+Press **Save** to write the changes. All content lives in plain JSON files
+under `data/` (`menu.json`, `photos.json`, `site.json`), so every edit is
+visible in git. The admin panel and its API only work locally in `npm run dev`
+— in a production build `/admin` returns 404, so it never ships to visitors.
+
+**Workflow:** edit in the panel → Save → check the site at `localhost:3000` →
+commit and redeploy.
+
+---
+
 ## Project structure
 
 ```
 app/
+  data/
+    menu.json         # All menu content (edited by the admin panel)
+    photos.json       # Dish slug → photo URL mapping
+    site.json         # SEO + business settings
   app/
+    admin/            # Local admin panel (dev only)
+    api/admin/        # Admin API routes (dev only)
+    robots.ts         # robots.txt (blocks /admin, /api)
+    sitemap.ts        # sitemap.xml (needs siteUrl in site.json)
     layout.tsx        # Root layout — fonts, LanguageProvider
     page.tsx          # Single page — assembles all sections
     globals.css       # Tailwind base styles + font variables

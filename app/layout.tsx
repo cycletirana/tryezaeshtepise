@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { Playfair_Display, Inter } from "next/font/google";
 import "./globals.css";
 import { LanguageProvider } from "@/lib/LanguageContext";
+import { siteConfig } from "@/lib/siteConfig";
 
 const playfair = Playfair_Display({
   variable: "--font-playfair",
@@ -15,11 +16,21 @@ const inter = Inter({
   display: "swap",
 });
 
+const ogImage = siteConfig.ogImage || siteConfig.heroPhoto;
+
 export const metadata: Metadata = {
-  title: "Tryeza e Shtëpisë — Restorant Tradicional Shqiptar, Tiranë",
-  description:
-    "Restorant i vogël dhe i ngrohtë në zemër të Tiranës. Gjellë tradicionale shqiptare, çdo ditë i freskët.",
-  keywords: ["restorant", "shqiptar", "tiranë", "gjellë", "tryeza shtëpisë"],
+  ...(siteConfig.siteUrl && { metadataBase: new URL(siteConfig.siteUrl) }),
+  title: siteConfig.title,
+  description: siteConfig.description,
+  keywords: siteConfig.keywords,
+  openGraph: {
+    title: siteConfig.title,
+    description: siteConfig.description,
+    siteName: siteConfig.businessName,
+    type: "website",
+    locale: "sq_AL",
+    ...(ogImage && { images: [ogImage] }),
+  },
 };
 
 export default function RootLayout({
