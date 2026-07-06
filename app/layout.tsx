@@ -1,18 +1,20 @@
 import type { Metadata } from "next";
-import { Playfair_Display, Inter } from "next/font/google";
+import { Young_Serif, Karla } from "next/font/google";
 import "./globals.css";
 import { LanguageProvider } from "@/lib/LanguageContext";
+import MotionProvider from "@/components/MotionProvider";
 import { siteConfig } from "@/lib/siteConfig";
 
-const playfair = Playfair_Display({
-  variable: "--font-playfair",
-  subsets: ["latin"],
+const youngSerif = Young_Serif({
+  variable: "--font-young-serif",
+  subsets: ["latin", "latin-ext"],
+  weight: "400",
   display: "swap",
 });
 
-const inter = Inter({
-  variable: "--font-inter",
-  subsets: ["latin"],
+const karla = Karla({
+  variable: "--font-karla",
+  subsets: ["latin", "latin-ext"],
   display: "swap",
 });
 
@@ -41,10 +43,12 @@ export default function RootLayout({
   return (
     <html
       lang="sq"
-      className={`${playfair.variable} ${inter.variable} scroll-smooth`}
+      className={`${youngSerif.variable} ${karla.variable} scroll-smooth`}
     >
-      <body className="min-h-screen flex flex-col font-sans antialiased text-stone-800 bg-white">
-        <LanguageProvider>{children}</LanguageProvider>
+      <body className="min-h-screen flex flex-col font-sans antialiased text-pot bg-flour">
+        <MotionProvider>
+          <LanguageProvider>{children}</LanguageProvider>
+        </MotionProvider>
       </body>
     </html>
   );

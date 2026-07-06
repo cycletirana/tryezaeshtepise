@@ -2,13 +2,9 @@
 
 import { useEffect } from "react";
 import { motion, AnimatePresence } from "framer-motion";
-import { MenuItem, MenuItemPrice } from "@/lib/menu";
+import { MenuItem } from "@/lib/menu";
 import { useLang } from "@/lib/LanguageContext";
 import DishImage from "./DishImage";
-
-function formatPrice(price: MenuItemPrice): string {
-  return `${price} Lek`;
-}
 
 interface DishModalProps {
   item: MenuItem | null;
@@ -50,7 +46,7 @@ export default function DishModal({ item, onClose }: DishModalProps) {
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
             transition={{ duration: 0.25 }}
-            className="fixed inset-0 z-50 bg-black/65 backdrop-blur-sm"
+            className="fixed inset-0 z-50 bg-pot/70 backdrop-blur-sm"
             onClick={onClose}
           />
 
@@ -62,7 +58,7 @@ export default function DishModal({ item, onClose }: DishModalProps) {
               animate={{ opacity: 1, scale: 1, y: 0 }}
               exit={{ opacity: 0, scale: 0.92, y: 24 }}
               transition={{ duration: 0.35, ease: [0.16, 1, 0.3, 1] }}
-              className="bg-white rounded-3xl overflow-hidden max-w-md w-full shadow-2xl pointer-events-auto"
+              className="bg-flour rounded-3xl overflow-hidden max-w-md w-full shadow-2xl pointer-events-auto"
               onClick={(e) => e.stopPropagation()}
             >
               {/* Photo */}
@@ -72,10 +68,11 @@ export default function DishModal({ item, onClose }: DishModalProps) {
                   name={item.name[lang]}
                   className="h-64 sm:h-72 w-full"
                 />
+                <div className="kilim-band absolute bottom-0 inset-x-0" aria-hidden="true" />
                 {/* Close button */}
                 <button
                   onClick={onClose}
-                  className="absolute top-3 right-3 w-9 h-9 flex items-center justify-center rounded-full bg-black/40 text-white hover:bg-black/60 transition-colors backdrop-blur-sm"
+                  className="absolute top-3 right-3 w-9 h-9 flex items-center justify-center rounded-full bg-pot/50 text-white hover:bg-qilim transition-colors backdrop-blur-sm"
                   aria-label="Close"
                 >
                   <svg className="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2.5}>
@@ -86,24 +83,24 @@ export default function DishModal({ item, onClose }: DishModalProps) {
 
               {/* Info */}
               <div className="p-6">
-                <h3 className="font-serif text-xl font-bold text-stone-800 leading-snug mb-2">
+                <h3 className="font-display text-2xl text-pot leading-snug mb-2">
                   {item.name[lang]}
                 </h3>
 
                 {item.description ? (
-                  <p className="text-stone-500 text-sm leading-relaxed mb-5">
+                  <p className="text-pot-soft text-sm leading-relaxed mb-5">
                     {item.description[lang]}
                   </p>
                 ) : (
                   <div className="mb-5" />
                 )}
 
-                <div className="flex items-center justify-between pt-4 border-t border-stone-100">
-                  <span className="text-xs font-semibold uppercase tracking-widest text-stone-400">
-                    {t("menu_price_suffix")}
+                <div className="flex items-center justify-between pt-4 border-t border-clay">
+                  <span className="text-xs font-bold uppercase tracking-widest text-pot-soft">
+                    {lang === "sq" ? "Çmimi" : "Price"}
                   </span>
-                  <span className="font-serif text-2xl font-bold text-amber-700">
-                    {formatPrice(item.price)}
+                  <span className="font-display text-2xl text-qilim">
+                    {item.price} {t("menu_price_suffix")}
                   </span>
                 </div>
               </div>

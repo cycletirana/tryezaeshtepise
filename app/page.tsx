@@ -1,5 +1,6 @@
 import Header from "@/components/Header";
 import Hero from "@/components/Hero";
+import Ticker from "@/components/Ticker";
 import About from "@/components/About";
 import MenuSection from "@/components/MenuSection";
 import LocationHours from "@/components/LocationHours";
@@ -59,6 +60,7 @@ export default function Home() {
       <Header />
       <main className="flex-1">
         <Hero />
+        <Ticker />
         <About />
         <MenuSection />
         <LocationHours />

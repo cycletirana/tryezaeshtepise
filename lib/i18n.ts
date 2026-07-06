@@ -42,7 +42,7 @@ export const translations = {
 
     // Footer
     footer_tagline: "Gjellë shtëpie, dashuri e vërtetë.",
-    footer_copyright: "© 2024 Tryeza e Shtëpisë. Të gjitha të drejtat e rezervuara.",
+    footer_copyright: "© 2026 Tryeza e Shtëpisë. Të gjitha të drejtat e rezervuara.",
     footer_hours_summary: "Hën–Pre: 08:00–16:00 · Sht: 08:00–14:00",
   },
   en: {
@@ -86,7 +86,7 @@ export const translations = {
 
     // Footer
     footer_tagline: "Home cooking, with real love.",
-    footer_copyright: "© 2024 Tryeza e Shtëpisë. All rights reserved.",
+    footer_copyright: "© 2026 Tryeza e Shtëpisë. All rights reserved.",
     footer_hours_summary: "Mon–Fri: 08:00–16:00 · Sat: 08:00–14:00",
   },
 } as const;

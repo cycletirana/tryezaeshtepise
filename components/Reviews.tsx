@@ -30,11 +30,14 @@ const reviews: Review[] = [
   },
 ];
 
+/* Napkin-note tilt for each card; they straighten on hover */
+const tilts = [-1.6, 1.2, -0.8];
+
 function Stars({ count = 5 }: { count?: number }) {
   return (
     <div className="flex gap-0.5">
       {Array.from({ length: count }).map((_, i) => (
-        <svg key={i} className="w-4 h-4 text-amber-400 fill-current" viewBox="0 0 20 20">
+        <svg key={i} className="w-4 h-4 text-copper fill-current" viewBox="0 0 20 20">
           <path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z" />
         </svg>
       ))}
@@ -54,60 +57,80 @@ export default function Reviews() {
   const labels = ratingLabels[lang];
 
   return (
-    <section id="reviews" className="py-16 px-4 bg-amber-50" ref={ref}>
+    <section id="reviews" className="linen py-16 sm:py-24 px-4 scroll-mt-16" ref={ref}>
       <div className="max-w-5xl mx-auto">
         <motion.div
           initial={{ opacity: 0, y: 30 }}
           animate={isInView ? { opacity: 1, y: 0 } : { opacity: 0, y: 30 }}
           transition={{ duration: 0.6 }}
-          className="text-center mb-12"
+          className="text-center mb-14"
         >
-          <h2 className="font-serif text-4xl sm:text-5xl font-bold text-stone-800 mb-3">
+          <p className="text-qilim text-xs font-bold tracking-[0.25em] uppercase mb-4">
+            {lang === "sq" ? "Miqtë e tryezës" : "Friends of the table"}
+          </p>
+          <h2 className="font-display text-4xl sm:text-5xl text-pot">
             {t("reviews_heading")}
           </h2>
-          <div className="w-16 h-1 bg-amber-500 mx-auto rounded-full" />
         </motion.div>
 
         <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
           {reviews.map((review, idx) => (
             <motion.div
               key={idx}
-              initial={{ opacity: 0, y: 40 }}
-              animate={isInView ? { opacity: 1, y: 0 } : { opacity: 0, y: 40 }}
+              initial={{ opacity: 0, y: 40, rotate: 0 }}
+              animate={
+                isInView
+                  ? { opacity: 1, y: 0, rotate: tilts[idx % tilts.length] }
+                  : { opacity: 0, y: 40, rotate: 0 }
+              }
+              whileHover={{
+                rotate: 0,
+                y: -4,
+                boxShadow: "0 18px 40px -14px rgba(38,32,26,0.3)",
+              }}
               transition={{ duration: 0.55, delay: idx * 0.12, ease: [0.16, 1, 0.3, 1] }}
-              whileHover={{ y: -4, boxShadow: "0 12px 32px -8px rgba(0,0,0,0.12)" }}
-              className="bg-white rounded-2xl shadow-sm border border-stone-100 p-6 flex flex-col gap-4"
+              className="bg-white rounded-2xl shadow-[0_10px_28px_-16px_rgba(38,32,26,0.35)] border border-clay/60 p-6 flex flex-col gap-4"
             >
-              <Stars count={5} />
+              <div className="flex items-center justify-between">
+                <Stars count={5} />
+                <span className="font-display text-3xl text-qilim leading-none" aria-hidden="true">
+                  &ldquo;
+                </span>
+              </div>
 
-              <blockquote className="text-stone-600 text-sm leading-relaxed flex-1 italic">
-                &ldquo;{review.text}&rdquo;
+              <blockquote className="text-pot-soft text-sm leading-relaxed flex-1">
+                {review.text}
               </blockquote>
 
-              {(review.rating.food !== undefined || review.rating.service !== undefined || review.rating.atmosphere !== undefined) && (
+              {(review.rating.food !== undefined ||
+                review.rating.service !== undefined ||
+                review.rating.atmosphere !== undefined) && (
                 <div className="flex flex-col gap-1">
                   {review.rating.food !== undefined && (
-                    <div className="flex items-center gap-1.5 text-xs text-stone-500">
-                      <span>{labels.food}:</span><Stars count={review.rating.food} />
+                    <div className="flex items-center gap-1.5 text-xs text-pot-soft">
+                      <span>{labels.food}:</span>
+                      <Stars count={review.rating.food} />
                     </div>
                   )}
                   {review.rating.service !== undefined && (
-                    <div className="flex items-center gap-1.5 text-xs text-stone-500">
-                      <span>{labels.service}:</span><Stars count={review.rating.service} />
+                    <div className="flex items-center gap-1.5 text-xs text-pot-soft">
+                      <span>{labels.service}:</span>
+                      <Stars count={review.rating.service} />
                     </div>
                   )}
                   {review.rating.atmosphere !== undefined && (
-                    <div className="flex items-center gap-1.5 text-xs text-stone-500">
-                      <span>{labels.atmosphere}:</span><Stars count={review.rating.atmosphere} />
+                    <div className="flex items-center gap-1.5 text-xs text-pot-soft">
+                      <span>{labels.atmosphere}:</span>
+                      <Stars count={review.rating.atmosphere} />
                     </div>
                   )}
                 </div>
               )}
 
-              <div className="pt-3 border-t border-stone-100 flex items-center justify-between">
-                <div className="font-semibold text-stone-800 text-sm">— {review.author}</div>
+              <div className="pt-3 border-t border-clay/60 flex items-center justify-between">
+                <div className="font-bold text-pot text-sm">— {review.author}</div>
                 {review.note && (
-                  <span className="text-xs text-stone-400 bg-stone-100 px-2 py-0.5 rounded-full">
+                  <span className="text-xs text-pot-soft bg-linen px-2 py-0.5 rounded-full">
                     {review.note}
                   </span>
                 )}
